@@ -1,334 +1,294 @@
-# 🚚 GreenTech Logistics System
+<div align="center">
 
-A Python console-based shipment order management system developed for the **GreenTech Logistics** scenario.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:064E3B,50:059669,100:34D399&height=220&section=header&text=GreenTech%20Logistics&fontSize=44&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Shipment%20Order%20Management%20System&descAlignY=58&descSize=18" width="100%" />
 
-The application demonstrates practical use of **Stacks, Queues, recursion, searching, priority-based order processing, and route selection** to manage urgent and standard shipment orders.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![CustomTkinter](https://img.shields.io/badge/CustomTkinter-059669?style=for-the-badge&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logoColor=white)
 
----
+![Version](https://img.shields.io/badge/Version-2.0.0-success?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-2%20Passed-brightgreen?style=flat-square)
+![Project](https://img.shields.io/badge/Project-HND%20Academic-blue?style=flat-square)
+![GitHub Downloads](https://img.shields.io/github/downloads/farshadfazeen/greentech-logistics-system/total?style=flat-square&color=059669)
 
-## 🖥️ Application Preview
+A Python-based desktop application for managing shipment orders using data structures, algorithms and persistent local database storage.
 
-<table>
-  <tr>
-    <td width="55%">
-      <img width="100%" alt="GreenTech Logistics welcome screen" src="https://github.com/user-attachments/assets/c31eaf56-3ae0-4a56-a112-e4679dc31f43" />
-    </td>
-    <td width="45%">
-      <img width="100%" alt="GreenTech Logistics login screen" src="https://github.com/user-attachments/assets/ec5ef443-6558-4d23-965c-c50168316588" />
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/farshadfazeen/greentech-logistics-system/releases/latest/download/GreenTech-Windows.zip">
+  <img src="https://img.shields.io/badge/Download-Windows%20Application-059669?style=for-the-badge&logo=github&logoColor=white" />
+</a>
 
-<p align="center">
-  <img width="65%" alt="GreenTech Logistics main menu" src="https://github.com/user-attachments/assets/18e26db7-a989-40d5-9e45-12390b5ff5af" />
-</p>
+<a href="https://github.com/farshadfazeen/greentech-logistics-system/releases/latest">
+  <img src="https://img.shields.io/badge/View-Latest%20Release-24292F?style=for-the-badge&logo=github&logoColor=white" />
+</a>
 
----
-
-## 📌 Overview
-
-GreenTech Logistics handles eco-friendly shipment distribution with different levels of order priority.
-
-The system separates shipments into:
-
-- **Urgent Orders (U)** — handled using **LIFO**
-- **Standard Orders (S)** — handled using **FIFO**
-
-The application provides a menu-driven console interface where an administrator can create and manage shipment orders, search existing orders, view order summaries, process urgent shipments through a fast-track workflow, and perform route optimisation.
+</div>
 
 ---
 
-## ✨ Key Features
+## Overview
 
-### Urgent Order Management
+GreenTech Logistics is a shipment order management system originally developed for **Unit 19: Data Structures & Algorithms** as part of a Higher National Diploma in Computing.
 
-Urgent shipments are stored using a **Stack** and processed using the **Last-In, First-Out (LIFO)** principle.
+The original console-based application demonstrates practical implementations of stacks, queues, recursion, linear search and priority-based shipment processing.
 
-The administrator can:
+Version 2.0 introduces a modern desktop interface, SQLite database integration and a distributable Windows application.
 
-- Add urgent orders
-- View the latest order
-- Remove the latest order
-- View all urgent orders
-- Count current orders
-- Search by order ID
+The original academic source code remains preserved within this repository.
 
-Urgent orders are automatically identified using a `U` prefix.
+## Key Features
 
----
+| Feature | Description |
+|---|---|
+| Dashboard | Overview of shipment statistics and order status |
+| Urgent Orders | Priority management using LIFO processing |
+| Standard Orders | Sequential management using FIFO processing |
+| Order Search | Shipment lookup using linear search |
+| Fast-Track Delivery | Recursive shipment processing |
+| Route Optimisation | Route selection based on delivery time and distance |
+| Dispatch History | Records of completed shipment operations |
+| Data Persistence | Local SQLite database storage |
+| Input Validation | Duplicate order prevention and error handling |
+| Desktop Interface | Graphical interface built with CustomTkinter |
 
-### Standard Order Management
+## Technology Stack
 
-Standard shipments use a **Queue** and follow the **First-In, First-Out (FIFO)** principle.
+<div align="center">
 
-The administrator can:
+<img src="https://skillicons.dev/icons?i=python,sqlite,git,github,vscode&theme=dark" />
 
-- Add standard orders
-- View the first order received
-- Remove the first order
-- View all standard orders
-- Count current orders
-- Search by order ID
+</div>
 
-Standard orders are automatically identified using an `S` prefix.
+| Technology | Purpose |
+|---|---|
+| Python | Application logic and development |
+| CustomTkinter | Graphical user interface |
+| SQLite | Persistent database storage |
+| PyInstaller | Windows executable packaging |
+| unittest | Automated testing |
+| Git & GitHub | Version control and distribution |
 
----
+## System Architecture
 
-### Dashboard
+```mermaid
+flowchart TD
+    A[User] --> B[CustomTkinter Desktop UI]
+    B --> C[Python Business Logic]
+    C --> D[Shipment Algorithms]
+    C --> E[SQLite Database Layer]
+    E --> F[(Local SQLite Database)]
 
-The dashboard provides a quick overview of the current system state.
+    D --> G[Stack / LIFO]
+    D --> H[Queue / FIFO]
+    D --> I[Linear Search]
+    D --> J[Recursion]
+    D --> K[Route Selection]
 
-It includes:
-
-- Urgent order count
-- Standard order count
-- Ready-dispatch order count
-- Total active orders
-- Search across urgent and standard orders
-- Combined order viewing
-
----
-
-### ⚡ Fast Track Delivery Line
-
-Urgent shipments can be moved through a dedicated fast-track process.
-
-The selected urgent order passes through four recursive stages:
-
-```text
-Urgent Order Received
-        ↓
-Eco Package Checked
-        ↓
-Priority Delivery Label Added
-        ↓
-Fast Track Completed
-        ↓
-Ready for Dispatch
+    style A fill:#064E3B,color:#fff,stroke:#059669
+    style B fill:#059669,color:#fff,stroke:#047857
+    style C fill:#047857,color:#fff,stroke:#065F46
+    style F fill:#065F46,color:#fff,stroke:#059669
 ```
 
-The implementation uses a **recursive Python function**, with each stage calling the next stage until the shipment is ready for dispatch.
+The application operates entirely on the local computer without requiring a separate web server, REST API or cloud database.
 
----
+## Data Structures & Algorithms
 
-### 🗺️ Shipment Route Optimisation
+| Concept | Application |
+|---|---|
+| Stack | Urgent shipment management |
+| Queue | Standard shipment management |
+| LIFO | Most recently added urgent order processed first |
+| FIFO | Earliest standard order processed first |
+| Linear Search | Finding shipment records |
+| Recursion | Fast-track delivery stages |
+| Conditional Logic | Priority handling and route selection |
 
-After an urgent order completes fast-track processing, it is moved to the ready-dispatch list.
+### Shipment Processing
 
-The system compares predefined routes using delivery time and distance.
+```mermaid
+flowchart LR
+    A[New Shipment] --> B{Order Type}
+    B -->|Urgent| C[LIFO Processing]
+    B -->|Standard| D[FIFO Processing]
+    C --> E[Fast-Track Processing]
+    E --> F[Ready for Dispatch]
+    D --> F
+    F --> G[Route Selection]
+    G --> H[Dispatch Completed]
+```
 
-For urgent shipments, delivery time is prioritised so the system selects the route with the **fastest available delivery time**.
+### Route Optimisation
 
-Example routes used by the application:
+The system compares predefined routes based on distance and estimated delivery time.
 
-| Route | Distance | Time |
+| Route | Distance | Delivery Time |
 |---|---:|---:|
 | Route A | 12 km | 25 minutes |
 | Route B | 8 km | 35 minutes |
 | Route C | 15 km | 20 minutes |
 
-For an urgent shipment, **Route C** is selected because it has the lowest delivery time.
+- Urgent shipments prioritise the fastest delivery time.
+- Standard shipments prioritise the shortest distance.
 
----
+Route information is simulated for academic demonstration purposes.
 
-## 🧠 Data Structures & Algorithms
+## Database
 
-The project was created to demonstrate how data structures and algorithms can be applied to a practical logistics scenario.
+The desktop edition uses SQLite for persistent shipment storage.
 
-| Concept | Implementation |
+The database is automatically created on the user's computer when the application is launched.
+
+```text
+~/GreenTech Logistics/greentech.db
+```
+
+The database stores shipment identifiers, order names, shipment types, processing status, selected routes and timestamps.
+
+Each installation maintains its own independent local database. No cloud database or external database server is required.
+
+## Project Structure
+
+```text
+greentech-logistics-system/
+│
+├── greentech_logistics_system/
+│   └── greentech_logistics_system.py
+│
+├── src/
+│   ├── __init__.py
+│   ├── database.py
+│   ├── logic.py
+│   └── ui.py
+│
+├── tests/
+│   └── test_logic.py
+│
+├── .gitignore
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+| Component | Responsibility |
 |---|---|
-| Stack | Urgent shipment orders |
-| Queue | Standard shipment orders |
-| LIFO | Latest urgent order processed first |
-| FIFO | Earliest standard order processed first |
-| Recursion | Fast Track Delivery Line |
-| Linear Search | Searching shipment orders |
-| Lists | Order storage |
-| Conditional Logic | Menu navigation and route selection |
+| Original HND folder | Preserved console-based academic application |
+| `main.py` | Desktop application entry point |
+| `src/ui.py` | Graphical interface |
+| `src/logic.py` | Shipment operations and algorithms |
+| `src/database.py` | SQLite database operations |
+| `tests/test_logic.py` | Automated application logic tests |
 
-### Stack Operations
+## Download & Installation
 
-Urgent orders use Python list operations such as:
+### Option 1 — Windows Application
 
-```python
-urgent_stack.append(order)
-urgent_stack[-1]
-urgent_stack.pop()
-```
+No separate Python installation is required.
 
-This provides the required LIFO behaviour.
+1. Download the latest Windows application from [GitHub Releases](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest).
+2. Extract `GreenTech-Windows.zip`.
+3. Open the extracted `GreenTech` folder.
+4. Launch `GreenTech.exe`.
 
-### Queue Operations
+Keep the executable and its supporting `_internal` folder together.
 
-Standard orders use:
-
-```python
-standard_queue.insert(0, order)
-standard_queue[-1]
-standard_queue.pop()
-```
-
-This maintains FIFO processing for standard shipments.
-
----
-
-## 🔑 Demo Login
-
-The application includes demonstration administrator accounts.
-
-```text
-Username: admin
-Password: 123
-```
-
-Alternative demo accounts included in the project:
-
-```text
-Username: greentech
-Password: 2026
-
-Username: madzoo
-Password: 0000
-```
-
-> These credentials are included only for demonstrating the academic console application and are not intended as production authentication.
-
----
-
-## ⚙️ Technologies Used
-
-- **Python 3**
-- Python Lists
-- Stack and Queue concepts
-- Recursion
-- Conditional statements
-- Loops
-- Functions
-- Dictionary-based login validation
-- PyCharm
-
-The project uses the Python standard library only and does not require third-party packages.
-
----
-
-## 🔄 System Flow
-
-```text
-Welcome Screen
-      ↓
-Admin Login
-      ↓
-Main Menu
-      │
-      ├── Urgent Order Management
-      │       └── Stack / LIFO
-      │
-      ├── Standard Order Management
-      │       └── Queue / FIFO
-      │
-      ├── Dashboard
-      │       ├── Order Summary
-      │       └── Order Search
-      │
-      ├── Fast Track Delivery Line
-      │       └── Recursive Processing
-      │
-      └── Shipment Route Optimisation
-```
-
----
-
-## 🛡️ Input & Error Handling
-
-The system checks several common situations and provides clear console messages instead of allowing invalid operations to interrupt the program.
-
-Examples include:
-
-- Invalid login details
-- Invalid menu selections
-- Searching for an order that does not exist
-- Viewing an empty stack or queue
-- Removing an order when no orders are available
-- Opening route optimisation without a dispatch-ready order
-
----
-
-## 🧪 Testing
-
-The application was tested manually using different order-management scenarios.
-
-Testing included:
-
-- Successful and unsuccessful login attempts
-- Adding urgent and standard orders
-- Confirming LIFO behaviour for urgent orders
-- Confirming FIFO behaviour for standard orders
-- Searching orders
-- Order count and dashboard output
-- Fast-track recursive processing
-- Route optimisation
-- Invalid menu selections
-- Empty order handling
-
----
-
-## 🚀 Running the Project
-
-### Requirements
-
-- Python 3.x
-- Windows, macOS, or Linux
-- A terminal or Python-compatible IDE
+### Option 2 — Run from Source
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/farshadfazeen/greentech-logistics-system.git
-```
-
-Open the project folder:
-
-```bash
 cd greentech-logistics-system
 ```
 
-Run:
+Create a virtual environment:
 
 ```bash
-python greentech_logistics_system.py
+python -m venv .venv
 ```
 
-Then use one of the demo accounts to access the application.
+Activate the environment on Windows:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Launch the desktop application:
+
+```bash
+python main.py
+```
+
+### Run the Original Console Application
+
+```bash
+python greentech_logistics_system/greentech_logistics_system.py
+```
+
+## Demo Credentials
+
+| Field | Value |
+|---|---|
+| Username | `admin` |
+| Password | `123` |
+
+These credentials are intended for demonstration purposes only.
+
+## Testing
+
+Automated tests cover duplicate order validation and the shipment processing workflow.
+
+Run the test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Verified test results:
+
+```text
+test_duplicate ... ok
+test_workflow  ... ok
+
+Ran 2 tests
+OK
+```
+
+## Version History
+
+| Version | Description |
+|---|---|
+| v1.0 | Original Python console-based HND assignment |
+| v2.0.0 | Desktop interface, SQLite persistence, automated tests and Windows distribution |
+
+## Academic Context
+
+**Qualification:** Higher National Diploma in Computing
+
+**Unit:** Unit 19 — Data Structures & Algorithms
+
+**Project:** GreenTech Logistics Shipment Order Management System
+
+The original application was independently developed as an academic assignment. The desktop edition was subsequently enhanced with AI-assisted development while preserving the original source code and core algorithmic concepts.
+
+This project is intended for academic, educational and portfolio demonstration purposes.
 
 ---
 
-## 🎓 Academic Context
+<div align="center">
 
-This project was developed for **Unit 19: Data Structures & Algorithms** as part of a Higher National Diploma in Computing.
+### M Farshad
 
-The project focuses on applying data structures and algorithms to a shipment-management scenario, including:
+[![GitHub](https://img.shields.io/badge/GitHub-farshadfazeen-181717?style=for-the-badge&logo=github)](https://github.com/farshadfazeen)
 
-- Stack and Queue operations
-- Abstract Data Types
-- LIFO and FIFO processing
-- Recursion
-- Searching
-- Algorithm efficiency
-- Error handling and testing
+**GreenTech Logistics System**
 
----
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:064E3B,50:059669,100:34D399&height=100&section=footer" width="100%" />
 
-## 👤 Developer
-
-**M Farshad**
-
-Software Developer  
-Colombo, Sri Lanka
-
-GitHub: [@farshadfazeen](https://github.com/farshadfazeen)
-
----
-
-## 📄 Note
-
-This repository is maintained as part of my software development portfolio and demonstrates the practical use of Python, data structures, algorithms, recursion, and console-based application development.
+</div>
