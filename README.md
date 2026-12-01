@@ -275,9 +275,6 @@ OK
 
 **Project:** GreenTech Logistics Shipment Order Management System
 
-The original application was independently developed as an academic assignment. The desktop edition was subsequently enhanced with AI-assisted development while preserving the original source code and core algorithmic concepts.
-
-This project is intended for academic, educational and portfolio demonstration purposes.
 
 ---
 
