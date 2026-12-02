@@ -11,16 +11,39 @@
 ![Tests](https://img.shields.io/badge/Tests-2%20Passed-brightgreen?style=flat-square)
 ![Project](https://img.shields.io/badge/Project-HND%20Academic-blue?style=flat-square)
 ![GitHub Downloads](https://img.shields.io/github/downloads/farshadfazeen/greentech-logistics-system/total?style=flat-square&color=059669)
+![Website](https://img.shields.io/badge/Website-Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
 
 A Python-based desktop application for managing shipment orders using data structures, algorithms and persistent local database storage.
 
+<a href="https://greentech-logistics-system.netlify.app/">
+  <img src="https://img.shields.io/badge/Visit-Official%20Website-059669?style=for-the-badge&logo=netlify&logoColor=white" alt="Official Website" />
+</a>
+
 <a href="https://github.com/farshadfazeen/greentech-logistics-system/releases/latest/download/GreenTech-Windows.zip">
-  <img src="https://img.shields.io/badge/Download-Windows%20Application-059669?style=for-the-badge&logo=github&logoColor=white" />
+  <img src="https://img.shields.io/badge/Download-Windows%20Application-047857?style=for-the-badge&logo=github&logoColor=white" alt="Download Windows Application" />
 </a>
 
 <a href="https://github.com/farshadfazeen/greentech-logistics-system/releases/latest">
-  <img src="https://img.shields.io/badge/View-Latest%20Release-24292F?style=for-the-badge&logo=github&logoColor=white" />
+  <img src="https://img.shields.io/badge/View-Latest%20Release-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Latest Release" />
 </a>
+
+</div>
+
+---
+
+## Official Website
+
+<div align="center">
+
+<a href="https://greentech-logistics-system.netlify.app/">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:064E3B,50:047857,100:059669&height=150&text=GreenTech%20Logistics&fontSize=32&fontColor=FFFFFF&fontAlignY=38&desc=Explore%20the%20application%20%7C%20Download%20for%20Windows&descSize=16&descAlignY=68" width="100%" alt="GreenTech Logistics Official Website" />
+</a>
+
+**[Explore GreenTech Logistics →](https://greentech-logistics-system.netlify.app/)**
+
+Discover the application, explore its features and download the Windows desktop edition directly from the official product website.
+
+[![Visit Website](https://img.shields.io/badge/greentech--logistics--system.netlify.app-064E3B?style=for-the-badge&logo=netlify&logoColor=white)](https://greentech-logistics-system.netlify.app/)
 
 </div>
 
@@ -50,12 +73,14 @@ The original academic source code remains preserved within this repository.
 | Data Persistence | Local SQLite database storage |
 | Input Validation | Duplicate order prevention and error handling |
 | Desktop Interface | Graphical interface built with CustomTkinter |
+| Product Website | Responsive website with direct application downloads |
+| Windows Distribution | Standalone executable with bundled dependencies |
 
 ## Technology Stack
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,sqlite,git,github,vscode&theme=dark" />
+<img src="https://skillicons.dev/icons?i=python,sqlite,html,css,git,github,netlify,vscode&theme=dark" />
 
 </div>
 
@@ -66,7 +91,11 @@ The original academic source code remains preserved within this repository.
 | SQLite | Persistent database storage |
 | PyInstaller | Windows executable packaging |
 | unittest | Automated testing |
+| HTML5 | Product website structure |
+| CSS3 | Responsive website design |
+| Netlify | Product website hosting |
 | Git & GitHub | Version control and distribution |
+| GitHub Releases | Windows application distribution |
 
 ## System Architecture
 
@@ -91,6 +120,25 @@ flowchart TD
 ```
 
 The application operates entirely on the local computer without requiring a separate web server, REST API or cloud database.
+
+## Distribution Architecture
+
+```mermaid
+flowchart LR
+    A[Product Website] --> B[GitHub Releases]
+    B --> C[Windows Application ZIP]
+    C --> D[GreenTech.exe]
+    D --> E[(Local SQLite Database)]
+
+    style A fill:#064E3B,color:#fff,stroke:#059669
+    style B fill:#047857,color:#fff,stroke:#059669
+    style D fill:#059669,color:#fff,stroke:#047857
+    style E fill:#065F46,color:#fff,stroke:#059669
+```
+
+The product website is hosted on Netlify, while downloadable application packages are distributed through GitHub Releases.
+
+The desktop application runs independently after downloading and extracting the Windows package.
 
 ## Data Structures & Algorithms
 
@@ -185,12 +233,30 @@ greentech-logistics-system/
 
 No separate Python installation is required.
 
-1. Download the latest Windows application from [GitHub Releases](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest).
+<div align="center">
+
+[![Download GreenTech](https://img.shields.io/badge/Download-GreenTech%20v2.0.0-059669?style=for-the-badge&logo=github&logoColor=white)](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest/download/GreenTech-Windows.zip)
+
+[![Official Website](https://img.shields.io/badge/Official-Product%20Website-064E3B?style=for-the-badge&logo=netlify&logoColor=white)](https://greentech-logistics-system.netlify.app/)
+
+</div>
+
+1. Download the Windows application from the [official website](https://greentech-logistics-system.netlify.app/) or [GitHub Releases](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest).
 2. Extract `GreenTech-Windows.zip`.
 3. Open the extracted `GreenTech` folder.
 4. Launch `GreenTech.exe`.
 
 Keep the executable and its supporting `_internal` folder together.
+
+### System Requirements
+
+| Requirement | Details |
+|---|---|
+| Operating System | Windows |
+| Python Installation | Not required for the packaged application |
+| Database Server | Not required |
+| Internet Connection | Required for downloading the application |
+| Data Storage | Local SQLite database |
 
 ### Option 2 — Run from Source
 
@@ -260,6 +326,25 @@ Ran 2 tests
 OK
 ```
 
+## Deployment & Distribution
+
+| Component | Platform | Status |
+|---|---|---|
+| Desktop Application | Windows | Available |
+| Source Code | GitHub | Published |
+| Application Package | GitHub Releases | Available |
+| Product Website | Netlify | Deployed |
+| Database | Local SQLite | Embedded |
+
+### Project Links
+
+| Resource | Link |
+|---|---|
+| Official Website | [GreenTech Logistics](https://greentech-logistics-system.netlify.app/) |
+| Source Code | [GitHub Repository](https://github.com/farshadfazeen/greentech-logistics-system) |
+| Latest Release | [GitHub Releases](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest) |
+| Windows Application | [Direct Download](https://github.com/farshadfazeen/greentech-logistics-system/releases/latest/download/GreenTech-Windows.zip) |
+
 ## Version History
 
 | Version | Description |
@@ -275,6 +360,13 @@ OK
 
 **Project:** GreenTech Logistics Shipment Order Management System
 
+## Limitations
+
+- Route optimisation uses predefined, simulated route information.
+- Authentication uses demonstration credentials.
+- Application data is stored locally rather than synchronised across devices.
+- The packaged desktop application is intended for Windows.
+- The product website provides application information and downloads rather than browser-based shipment management.
 
 ---
 
@@ -282,7 +374,11 @@ OK
 
 ### M Farshad
 
+Software Development Portfolio
+
 [![GitHub](https://img.shields.io/badge/GitHub-farshadfazeen-181717?style=for-the-badge&logo=github)](https://github.com/farshadfazeen)
+
+[![Website](https://img.shields.io/badge/GreenTech-Official%20Website-059669?style=for-the-badge&logo=netlify&logoColor=white)](https://greentech-logistics-system.netlify.app/)
 
 **GreenTech Logistics System**
 
